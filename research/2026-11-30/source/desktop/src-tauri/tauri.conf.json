@@ -1,0 +1,20 @@
+{
+  "productName": "LocalExecute Desktop",
+  "version": "0.1.1",
+  "identifier": "local.swarm.desktop",
+  "build": {
+    "beforeBuildCommand": "node stage.mjs",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{"label": "main", "title": "LocalExecute", "width": 1230, "height": 850, "minWidth": 640, "minHeight": 560}],
+    "security": {"csp": "default-src 'self' ipc: http://ipc.localhost; script-src 'self'; style-src 'self'; connect-src ipc: http://ipc.localhost"}
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico"],
+    "windows": {"webviewInstallMode": {"type": "skip"}, "nsis": {"installMode": "currentUser"}}
+  }
+}

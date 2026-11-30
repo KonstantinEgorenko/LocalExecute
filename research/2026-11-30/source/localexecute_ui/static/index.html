@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="color-scheme" content="dark"/>
+<title>LocalExecute — Control Room</title>
+<link rel="stylesheet" href="/styles.css"/>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+  <div class="brand"><div class="brand-symbol"><svg viewBox="0 0 48 48" fill="none"><path d="M24 3 43 14v20L24 45 5 34V14L24 3Z" stroke="currentColor" stroke-width="3.1"/><path d="m24 12 11 6v12l-11 6-11-6V18l11-6Z" stroke="currentColor" stroke-width="3"/><path d="m14 19 10 6 10-6M24 25v11" stroke="currentColor" stroke-width="2.4"/></svg></div><div><div class="brand-title">LocalExecute<span class="brand-dot">.</span></div><div class="brand-sub">AUTONOMOUS CODING HARNESS</div></div></div>
+  <nav class="primary-nav" aria-label="Основное меню"><button class="nav-btn active" data-view="workspace">◩ <span>Рабочая область</span></button><button class="nav-btn" data-view="models">⬡ <span>Модели и роли</span></button><button class="nav-btn" data-view="history">◷ <span>История</span></button><button class="nav-btn" data-view="monitor">▥ <span>Мониторинг</span></button></nav>
+  <div class="top-status"><span class="system-pill"><span class="online-dot"></span><span id="connection-label">Демо-режим</span></span><span class="endpoint-pill">◫ <span id="backend-label">Local</span></span><span class="top-clock" id="clock-label">--:--</span><button class="icon-btn" id="theme-button" title="Сменить оформление" aria-label="Сменить оформление">☾</button></div>
+</header>
+
+<div class="app-body">
+<aside class="left-sidebar">
+  <button id="new-task-btn" class="main-action"><span>＋</span> Новая задача</button>
+  <div class="side-section-title"><span>▣ &nbsp; Миссии</span><span class="counter" id="mission-count">0</span></div>
+  <div id="mission-list" class="mission-list"></div>
+  <div class="side-bottom"><div class="side-section-title">Статус</div><div class="mini-status"><span class="online-dot"></span><span id="side-runtime">Ожидание подключения</span></div><div class="muted-help">Local-first · Никаких вызовов через OpenCode</div><div class="mode-watermark" id="mode-watermark">PREVIEW MODE</div></div>
+</aside>
+
+<main class="central" id="workspace-view">
+  <section class="mission-header panel">
+    <div class="mission-head-line"><span class="mission-icon">▷</span><span class="eyebrow">МИССИЯ</span><strong id="mission-id">Демонстрационная Mission</strong><button class="copy-icon" title="Скопировать Mission ID" id="copy-mission-btn">▤</button><span class="spacer"></span><span class="status-tag status-running" id="mission-status">DEMO</span></div>
+    <h1 id="mission-goal">Исправить валидацию JSON в проекте и добавить регрессионный тест</h1>
+    <div class="sub-meta"><span>▱ <span id="mission-project">demo-repository</span></span><span>⌁ <span id="mission-branch">main</span></span><span class="meta-chip">Режим: <span id="mission-mode">AUTO</span></span><span class="meta-last" id="mission-updated">Состояние: демонстрация</span></div>
+  </section>
+  <div class="stage-flow" id="stage-flow"></div>
+  <div class="content-two-cols">
+    <section class="messages panel"><div class="inner-heading"><span>◈ Ход работы</span><span class="section-hint">События · Роли · Действия</span></div><div id="conversation" class="conversation"></div></section>
+    <section class="diff-window panel"><div class="diff-tabs"><button class="diff-tab active" data-tab="changes">Изменения <span class="tab-counter" id="file-counter">1</span></button><button class="diff-tab" data-tab="tests">Тесты</button><button class="diff-tab" data-tab="artifacts">Артефакты</button></div><div id="diff-content" class="diff-content"></div></section>
+  </div>
+  <section class="composer panel"><label for="task-composer" class="sr-only">Задача для LocalExecute</label><textarea id="task-composer" spellcheck="true" placeholder="Опиши задачу для LocalExecute или выбери новую Mission..."></textarea><div class="composer-footer"><span class="composer-note">◈ Локальная обработка <span class="separator">·</span> <span id="composer-target">Репозиторий не выбран</span></span><button class="composer-send" id="composer-send" title="Подготовить запуск" aria-label="Подготовить запуск">➤</button></div></section>
+  <section class="trace-panel panel"><div class="trace-tabs"><button class="trace-tab active" data-trace="events">☷ Ход выполнения</button><button class="trace-tab" data-trace="logs">≡ Логи</button><button class="trace-tab" data-trace="plan">▤ План и изменения</button><button class="trace-tab" data-trace="diagnostics">◎ Диагностика</button><span class="spacer"></span><span class="trace-live-indicator">● <span id="events-count">0</span> событий</span></div><div id="trace-content" class="trace-content"></div></section>
+</main>
+
+<aside class="right-sidebar">
+  <section class="panel right-card todo-card"><div class="card-title"><strong>Todo <span class="card-sub" id="todo-count">(0 / 0)</span></strong><span id="todo-percent" class="percentage">0%</span></div><div class="progress-track"><div id="todo-progress" class="progress-bar"></div></div><div id="todo-list" class="todo-list"></div></section>
+  <section class="panel right-card e2e-card"><div class="card-title"><strong>E2E Checklist</strong><span class="help-glyph" title="Только подтверждённые статусы получают PASS">ⓘ</span></div><div id="e2e-list" class="e2e-list"></div></section>
+  <section class="panel right-card model-card"><div class="card-title"><strong>Активная модель</strong><span class="live-led" id="model-led">●</span></div><div class="model-identity"><div class="model-avatar">⌘</div><div class="model-names"><strong id="active-model">Нет подтверждённой генерации</strong><small id="active-role">Ожидание данных runtime</small></div><span id="model-badge" class="tiny-state">UNKNOWN</span></div><div class="model-stats"><span id="model-context">Роль: —</span><span id="model-owner">Ollama · local</span></div><div class="model-track"><div id="model-bar"></div></div><div class="model-footer" id="model-footer">Состояние выводится только из trace</div></section>
+  <section class="panel right-card resources-card"><div class="card-title"><strong>Ресурсы системы</strong><span class="help-glyph" title="Без синтетических значений в реальном режиме">ⓘ</span></div><div class="resource-row"><span class="resource-icon gpu">▧</span><div><div class="resource-head"><span>GPU VRAM</span><span id="gpu-number">N/A</span></div><div class="thin-track"><div id="gpu-bar"></div></div></div></div><div class="resource-row"><span class="resource-icon ram">▤</span><div><div class="resource-head"><span>RAM</span><span id="ram-number">N/A</span></div><div class="thin-track"><div id="ram-bar"></div></div></div></div><div class="resource-row"><span class="resource-icon cpu">◈</span><div><div class="resource-head"><span>Runtime</span><span id="runtime-number">N/A</span></div><div class="thin-track"><div id="runtime-bar"></div></div></div></div><div class="resource-tip" id="resource-note">Ожидание данных телеметрии.</div></section>
+</aside>
+</div>
+</div>
+
+<div id="modal-backdrop" class="modal-backdrop" hidden>
+  <section class="modal panel" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><div><div class="eyebrow">LOCAL EXECUTION</div><h2 id="modal-title">Новая Mission</h2></div><button class="icon-btn" id="modal-close" aria-label="Закрыть">✕</button></div>
+  <p class="modal-description">Выбери заранее разрешённый репозиторий и опиши задачу. Сначала выполняется только read-only preflight. Живые модели не вызываются до отдельного подтверждения.</p>
+  <label class="input-label" for="launch-target">Целевой репозиторий</label><select id="launch-target"></select>
+  <label class="input-label" for="launch-goal">Задача</label><textarea id="launch-goal" rows="5" placeholder="Например: исправь функцию clamp_minimum и добавь регрессионные тесты"></textarea>
+  <div class="small-notice">Режим: AUTO</div>
+  <div id="preflight-result" class="preflight-result" hidden></div>
+  <div class="modal-actions"><button id="modal-cancel" class="btn-quiet">Отмена</button><button id="preflight-btn" class="btn-primary">◉ Проверить Preflight</button><button id="confirm-live-btn" class="btn-danger" hidden>▶ Подтвердить live-запуск</button></div>
+  </section>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script defer src="/app.js"></script>
+</body>
+</html>

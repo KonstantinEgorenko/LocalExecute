@@ -1,0 +1,38 @@
+.app-body { display: grid; grid-template-columns: clamp(175px, 21vw, 254px) minmax(0,1fr); min-height: 0; }
+.left-sidebar { position: sticky; top: 0; align-self: start; height: calc(100vh - 76px); overflow: auto; }
+.left-sidebar .primary-nav { flex: none; display: grid; gap: 3px; align-items: stretch; }
+.left-sidebar .nav-btn { display: flex; justify-content: flex-start; text-align: left; white-space: normal; }
+.desktop-panel { width: 100%; padding: clamp(16px, 3vw, 30px); margin: 0; }
+.desktop-panel h1 { margin: 0 0 20px; }
+.desktop-split { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; gap: 24px; }
+.desktop-setup, .desktop-composer { border: 1px solid #344057; border-radius: 14px; padding: 16px; }
+.desktop-composer textarea { resize: vertical; min-height: 150px; }
+.desktop-field { display: grid; gap: 6px; margin: 14px 0; }
+.desktop-field input:not([type=checkbox]), .desktop-field textarea, .desktop-field select {
+    width: 100%; border: 1px solid #4a586a; background: #131a25; color: #eff5ff;
+    padding: 8px; border-radius: 5px; font: inherit;
+}
+.desktop-panel button { margin: 4px; }
+.desktop-data { overflow-wrap: anywhere; white-space: pre-wrap; overflow: auto; max-height: 38vh; }
+.desktop-data:empty { display: none; }
+.desktop-details { margin: 12px 0; }
+.mission-entry { display: block; overflow-wrap: anywhere; }
+.desktop-history { display: grid; gap: 8px; }
+.desktop-history button { text-align: left; }
+.mission-entry small, .desktop-history small { display: block; margin-top: 5px; }
+.desktop-timeline { border-left: 2px solid #7162d4; padding-inline-start: 20px; list-style: none; }
+.desktop-timeline li { padding: 7px 0; }
+.primary-nav { flex-wrap: wrap; }
+#desktop-view { overflow: auto; padding: 20px; }
+.desktop-facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; }
+.desktop-facts dd { margin: 0; overflow-wrap: anywhere; }
+.desktop-panel summary { cursor: pointer; margin: 12px 0; }
+@media (max-width: 1010px) {
+    .desktop-split { grid-template-columns: minmax(0,1fr); gap: 14px; }
+    #desktop-view { padding: 14px; }
+}
+@media (max-width: 750px) {
+    .app-body { grid-template-columns: minmax(125px, 29vw) minmax(0,1fr); }
+    .desktop-facts { grid-template-columns: minmax(0,1fr); gap: 4px; }
+    .left-sidebar { padding: 8px; gap: 8px; }
+}

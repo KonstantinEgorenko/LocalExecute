@@ -1,5 +1,12 @@
 # LocalExecute
 
+> **Research update — 2026-11-30: project frozen, not production-qualified.**
+> The final 12-task experiment delivered 3 semantically correct patches with direct Qwen 27B and no sealed candidates with minimal LocalExecute. Budgets were unintentionally mismatched; the comparison is partial, not a controlled superiority claim. The earlier v0.1.0 baseline and staging benchmark below remain historical.
+>
+> [Final research snapshot](research/2026-11-30/README.md) · [What helped / what not to repeat](research/2026-11-30/RETROSPECTIVE.md) · [Русский обзор](research/2026-11-30/RETROSPECTIVE.ru.md) · [Final benchmark](research/2026-11-30/BENCHMARK.md) · [Desktop and web demo](research/2026-11-30/DESKTOP.md)
+>
+> ![Historical LocalExecute Desktop: accepted Cart totals result](research/2026-11-30/desktop-cart-result.jpg)
+
 **Local-first autonomous coding with durable execution and verification-driven acceptance.**
 
 LocalExecute turns a coding objective into bounded work in a separate Git worktree. It coordinates local models for planning, implementation and review, then uses configured checks and a Judge verdict to decide whether the candidate can be accepted. The public v0.1.0 prerelease is experimental, with offline qualification on Windows x64 and CPython 3.12.
